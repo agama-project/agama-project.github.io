@@ -34,6 +34,15 @@ commands also available in the live system. For example, you can try the followi
 agama config show | jq -C | less
 ```
 
+:::note
+
+The output of `agama config show` is the configuration set by the user, so it only contains the
+options that were explicitly set. Agama infers the rest of the values from the system and the
+selected product, and then calculates a _proposal_ describing what is going to be done in the target
+system. See [Main concepts](../user/reference/concepts.md) for more details.
+
+:::
+
 You can switch back and forth between the graphical console and several text consoles using key
 combinations like `Ctrl`+`Alt`+`F1` or `Ctrl`+`Alt`+`F2`... `Ctrl`+`Alt`+`F8`. The graphical
 interface can usually be found at the second console or at the seventh, depending whether the live
