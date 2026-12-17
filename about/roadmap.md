@@ -7,16 +7,7 @@ sidebar_position: 3
 Agama is a project under constant development and priorities are re-evaluated every few weeks. This
 page offers an overview on the current state of the ever-changing development plans.
 
-## Agama 25 (latest released version)
-
-- Embed a terminal in the web user interface.
-- Add an action to exit during the configuration phase.
-- Enhance bridge and bond ports selection and expose more device information.
-- Polish and publish the OpenAPI and JSON schema specifications.
-- Add support for 32-bit and riscv64 architectures.
-- Add support for specifying multiple licenses for the same product, although it is not used yet.
-
-## Agama 26 (~ November 16th)
+## Agama 26 (latest released version)
 
 - Finish the changes so Agama can be used as the Tumbleweed installer.
 - Improve the compatibility between different versions of the Agama server and command-line
@@ -26,6 +17,13 @@ page offers an overview on the current state of the ever-changing development pl
 - Better management of network connections and ports.
 - New user interface for storage management.
 - Improve the automatic generation of GPT GUIDs and LUKS device-mapper names.
+
+## Agama 27 (end of January)
+
+- First prototype for security profiles support (e.g, [DISA STIGs](https://www.cyber.mil/stigs/)).
+- Possibility to select which bootloader to install using the web user interface.
+- Set a password for Grub2.
+- Add support to modify the configuration, in JSON format, through the web user interface.
 
 ## Mid term plans
 
