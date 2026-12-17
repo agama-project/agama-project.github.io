@@ -5,8 +5,8 @@ tags:
 ---
 
 Agama 26 has arrived just in time for the holiday season. It includes quite a few relevant changes,
-like a fully revamped (and hopefully better) storage interface, the inclusion of accessibility tools
-in the installation media, support for enabling
+like a new (and hopefully better) storage interface, the inclusion of accessibility tools in the
+installation media, support for enabling
 [CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) and even an embedded MCP server.
 So let's have a closer look at what this new version brings.
 
@@ -19,17 +19,17 @@ interface with a higher level of abstraction, where you describe what you want t
 like and Agama figures out the details. Unfortunately, that caused some confusion among users who
 could not find the way to perform some typical actions, like reusing an existing partition.
 
-Agama 26 features a new storage interface that we hope is a step forward. It is a complete redesign
-which improves how the information is presented and makes it easier to achieve some common use
-cases. You might still see some minor tweaks here and there but, otherwise, it sets our vision
-regarding the storage configuration for the upcoming Agama versions. Of course, we encourage you to
-give it a try and share your thoughts with us.
+Agama 26 features a new storage interface that we hope is a step forward. You can see it as an
+evolution of the old one which improves how the information is presented and makes it easier to
+achieve some common use cases. You might still see some minor tweaks here and there but, otherwise,
+it sets our vision regarding the storage configuration for the upcoming Agama versions. Of course,
+we encourage you to give it a try and share your thoughts with us.
 
 ![Inspecting LVM details in the new storage UI](../static/img/blog/2026-12-17/new-storage-ui.png)
 
 Related to the storage configuration, it is worth mentioning that, from now on, Tumbleweed and
 Slowroll will try to resize existing partitions to make room for the new system instead of using the
-whole disk. It means that, if you have another operating system installed, they will try to fit in
+whole disk. It means that, if you have another operating system installed, they will try to fit on
 the disk without removing it. This change makes Tumbleweed and Slowroll behave differently from
 Leap, which suggests using the whole disk by default.
 
@@ -41,8 +41,8 @@ It offers tools to probe the hardware, inspect the configuration schema, inject 
 verify the proposal, answer questions and follow the progress of the installation, so an AI agent
 can drive it.
 
-Please, bear in mind that the MCP server **is disabled by default**: you do not need to use it if
-you do not want to. Check our [previous post](/blog/2026/11/24/first-ai-ready-os-installer) and the
+Bear in mind that the MCP server **is disabled by default**: you do not need to use it if you do not
+want to. Check our [previous post](/blog/2026/11/24/first-ai-ready-os-installer) and the
 [agama-mcp documentation](https://github.com/agama-project/agama/blob/master/rust/agama-mcp/README.md)
 for further details.
 
@@ -62,7 +62,7 @@ is not uncommon that our work during that week has an impact on Agama. This time
 [his Hack Week project](https://hackweek.opensuse.org/26/projects/agama-dashboard-managing-multiple-agama-instances),
 [Ladislav Slezák](https://github.com/lslezak) thought it might be a good idea to add support for
 [CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing). So here you have it! You just
-need to set the `inst.cors` boot option to the desired domain (e.g.,
+need to set the `inst.cors` boot option to the desired origin (e.g.,
 `inst.cors=https://example.net`).
 
 This opens a lot of possibilities, as you can talk to Agama's HTTP API from your own web
@@ -70,10 +70,18 @@ applications.
 
 ## Choosing the bootloader {#bootloader}
 
-The bootloader type can now be selected in the configuration with `bootloader.type`, which accepts
-`grub2`, `systemd-boot` or `none`. Agama reports an issue if the choice is not supported, for
-example `systemd-boot` on a system without EFI. SLES 16.2 and SLES for SAP 16.2 now use
-`systemd-boot` in BLS mode by default.
+The bootloader type can now be selected in the configuration using the key `type` in the
+`bootloader` section, which accepts `grub2`, `systemd-boot` or `none`. Agama reports an issue if the
+choice is not supported, for example `systemd-boot` on a system without EFI. SLES 16.2 and SLES for
+SAP 16.2 now use `systemd-boot` in BLS mode by default.
+
+```json
+{
+  "bootloader": {
+    "type": "systemd-boot"
+  }
+}
+```
 
 This option is only available if you use the
 [configuration file](https://agama-project.github.io/docs/user/reference/profile), although we plan
