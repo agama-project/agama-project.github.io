@@ -7,9 +7,8 @@ tags:
 Agama 26 has arrived just in time for the holiday season. It includes quite a few relevant changes,
 like a fully revamped (and hopefully better) storage interface, the inclusion of accessibility tools
 in the installation media, support for enabling
-[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing), following the
-[Discoverable Partitions Specification](https://uapi-group.org/specifications/specs/discoverable_partitions_specification/)
-and even an embedded MCP server. So let's have a closer look at what this new version brings.
+[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) and even an embedded MCP server.
+So let's have a closer look at what this new version brings.
 
 {/* truncate */}
 
@@ -68,15 +67,6 @@ need to set the `inst.cors` boot option to the desired domain (e.g.,
 
 This opens a lot of possibilities, as you can talk to Agama's HTTP API from your own web
 applications.
-
-## Discoverable Partitions Specification {#dps}
-
-The storage proposal now follows the
-[Discoverable Partitions Specification](https://uapi-group.org/specifications/specs/discoverable_partitions_specification/).
-Partitions get the partition type ID matching their mount point, including LVM and RAID members and
-boot partitions, and encrypted devices use the device mapper names defined by the specification.
-That allows tools like `systemd-gpt-auto-generator` to find and mount them without further
-configuration.
 
 ## Choosing the bootloader {#bootloader}
 
