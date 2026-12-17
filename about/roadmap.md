@@ -5,18 +5,9 @@ sidebar_position: 3
 # Roadmap
 
 Agama is a project under constant development and priorities are re-evaluated every few weeks. This
-page offers an overview on the current state of the ever-changing development plans.
+page offers an overview of the current state of the ever-changing development plans.
 
-## Agama 25 (latest released version)
-
-- Embed a terminal in the web user interface.
-- Add an action to exit during the configuration phase.
-- Enhance bridge and bond ports selection and expose more device information.
-- Polish and publish the OpenAPI and JSON schema specifications.
-- Add support for 32-bit and riscv64 architectures.
-- Add support for specifying multiple licenses for the same product, although it is not used yet.
-
-## Agama 26 (~ November 16th)
+## Agama 26 (latest released version)
 
 - Finish the changes so Agama can be used as the Tumbleweed installer.
 - Improve the compatibility between different versions of the Agama server and command-line
@@ -27,20 +18,23 @@ page offers an overview on the current state of the ever-changing development pl
 - New user interface for storage management.
 - Improve the automatic generation of GPT GUIDs and LUKS device-mapper names.
 
+## Agama 27 (end of January)
+
+- First prototype for security profiles support (e.g., [DISA STIGs](https://www.cyber.mil/stigs/)).
+- Allow selecting which boot loader to install using the web user interface.
+- Make it possible to set a password for GRUB 2 using a profile.
+- Add support for modifying the configuration, in JSON format, through the web user interface.
+
 ## Mid term plans
 
-- Introduce the concept of security profiles.
 - Support for NVMeOF.
 - Improve integration with other tools.
-- Profile-based (unattended) installation:
-  - Specify the boot loader to install.
-  - Allow to configure a password for the boot loader.
-  - More convenient encryption settings.
+- More convenient encryption settings in unattended installations.
 
 ## Long term plans
 
-- Showing individual licenses of packages.
-- Improve mechanism to ask existing encryption passwords (allow to reuse the password).
+- Show individual licenses of packages.
+- Improve the mechanism to ask for existing encryption passwords (allow to reuse the password).
 - Re-evaluate some aspects of storage handling:
   - Support for GPT IDs (fstab-less systems).
   - Reconsider version of RAID metadata.

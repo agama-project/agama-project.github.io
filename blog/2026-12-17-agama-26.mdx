@@ -1,0 +1,133 @@
+---
+title: Releasing version 26
+discussion_id: 212
+tags:
+  - release
+---
+
+Agama 26 has arrived just in time for the holiday season. It includes quite a few relevant changes,
+like a new (and hopefully better) storage interface, the inclusion of accessibility tools in the
+installation media, support for enabling
+[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) and even an embedded MCP server.
+So let's have a closer look at what this new version brings.
+
+{/* truncate */}
+
+## A revamped storage interface {#storage}
+
+By design, Agama does not ship a classic partitioner. Instead, we decided to build a storage
+interface with a higher level of abstraction, where you describe what you want the system to look
+like and Agama figures out the details. Unfortunately, that caused some confusion among users who
+could not find the way to perform some typical actions, like reusing an existing partition.
+
+Agama 26 features a new storage interface that we hope is a step forward. You can see it as an
+evolution of the old one which improves how the information is presented and makes it easier to
+achieve some common use cases. You might still see some minor tweaks here and there but, otherwise,
+it sets our vision regarding the storage configuration for the upcoming Agama versions. Of course,
+we encourage you to give it a try and share your thoughts with us.
+
+![Inspecting LVM details in the new storage UI](../static/img/blog/2026-12-17/new-storage-ui.png)
+
+Related to the storage configuration, it is worth mentioning that, from now on, Tumbleweed and
+Slowroll will try to resize existing partitions to make room for the new system instead of using the
+whole disk. It means that, if you have another operating system installed, they will try to fit on
+the disk without removing it. This change makes Tumbleweed and Slowroll behave differently from
+Leap, which suggests using the whole disk by default.
+
+## An embedded MCP server {#mcp}
+
+As we anticipated a month ago, Agama can now expose an embedded
+[Model Context Protocol](https://modelcontextprotocol.io/) (MCP) to use with your favorite AI agent.
+It offers tools to probe the hardware, inspect the configuration schema, inject a configuration,
+verify the proposal, answer questions and follow the progress of the installation, so an AI agent
+can drive it.
+
+Bear in mind that the MCP server **is disabled by default**: you do not need to use it if you do not
+want to. Check our [previous post](/blog/2026/11/24/first-ai-ready-os-installer) and the
+[agama-mcp documentation](https://github.com/agama-project/agama/blob/master/rust/agama-mcp/README.md)
+for further details.
+
+## Accessibility on the installation media {#a11y}
+
+The installation media now includes the Orca screen reader and brltty for braille displays. It also
+ships a set of sound drivers that should cover the most common scenarios, so speech output is
+available out of the box.
+
+We have to admit that we are still learning about this area, so we would love to get feedback from
+you if you are an Orca or brltty user.
+
+## Talk to Agama's API from your own web application {#cors}
+
+One of the best parts of the year at SUSE is... [Hack Week](https://hackweek.opensuse.org)! And it
+is not uncommon that our work during that week has an impact on Agama. This time, while preparing
+[his Hack Week project](https://hackweek.opensuse.org/26/projects/agama-dashboard-managing-multiple-agama-instances),
+[Ladislav Slezák](https://github.com/lslezak) thought it might be a good idea to add support for
+[CORS](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing). So here you have it! You just
+need to set the `inst.cors` boot option to the desired origin (e.g.,
+`inst.cors=https://example.net`).
+
+This opens a lot of possibilities, as you can talk to Agama's HTTP API from your own web
+applications.
+
+## Choosing the boot loader {#bootloader}
+
+The boot loader type can now be selected in the configuration using the key `type` in the
+`bootloader` section, which accepts `grub2`, `systemd-boot` or `none`. Agama reports an issue if the
+choice is not supported, for example `systemd-boot` on a system without EFI. SLES 16.2 and SLES for
+SAP 16.2 now use `systemd-boot` in BLS mode by default.
+
+```json
+{
+  "bootloader": {
+    "type": "systemd-boot"
+  }
+}
+```
+
+This option is only available if you use the
+[configuration file](https://agama-project.github.io/docs/user/reference/profile), although we plan
+to expose it in the web user interface too.
+
+## Stacked network setups {#network}
+
+The web interface to manage bonds and bridges has received some love. Ports are now nested in their
+controller, and every connection, ports included, has its own entry in the connections table. A port
+shows the controller it belongs to, and it can be connected, disconnected, edited or deleted like
+any other connection.
+
+![Connections table listing a bridge, a bond and their ports](../static/img/blog/2026-12-17/connections-table.png)
+
+The details page of a bond or a bridge now links to its ports, and a port links back to its
+controller. Editing is easier too: removing a port from its controller is just a matter of deleting
+it from the list, moving it to another controller keeps its settings, and the IP and DNS options are
+hidden for ports, as they make no sense there.
+
+## Security hardening {#security}
+
+We fixed a cross-site WebSocket hijacking issue affecting the terminal: handshakes from a different
+origin are now rejected and the authentication cookie is `SameSite=Strict`. Registration codes and
+other sensitive information are no longer written to the logs.
+
+## Faster live boot {#boot}
+
+The live media boots faster and is leaner. Among other changes, the web server starts right after
+NetworkManager instead of waiting for the network to be online, independent services start in
+parallel, the initrd is compressed with `zstd` and unneeded services are masked.
+
+## Cutting ties with YaST packages, round two {#yast}
+
+As we started in [Agama 25](2026-10-21-agama-25.mdx#yast), we keep reducing our reliance on YaST.
+Agama now bundles the parts it needs from `yast2`, `yast2-storage-ng`, `yast2-bootloader` and
+others, and the new `agama-autoyast-schema` package replaces `yast2-schema`.
+
+## Wrapping up the year {#closing}
+
+As usual, there are many smaller fixes and improvements that did not make it into this post, like
+better presentation of questions, more theming options or a few translation fixes.
+
+You can take a look at the [project at GitHub](https://github.com/agama-project/agama) or drop by
+the `#yast` channel at [Libera.chat](https://libera.chat/) if you have questions, feedback or just
+want to say hello.
+
+Whatever you celebrate this season, or even if you just enjoy a few quiet days off, we wish you warm
+holidays and a great start of the new year. See you in 2027!
