@@ -5,7 +5,7 @@ sidebar_position: 3
 # Roadmap
 
 Agama is a project under constant development and priorities are re-evaluated every few weeks. This
-page offers an overview on the current state of the ever-changing development plans.
+page offers an overview of the current state of the ever-changing development plans.
 
 ## Agama 26 (latest released version)
 
@@ -20,25 +20,21 @@ page offers an overview on the current state of the ever-changing development pl
 
 ## Agama 27 (end of January)
 
-- First prototype for security profiles support (e.g, [DISA STIGs](https://www.cyber.mil/stigs/)).
-- Possibility to select which bootloader to install using the web user interface.
-- Set a password for Grub2.
-- Add support to modify the configuration, in JSON format, through the web user interface.
+- First prototype for security profiles support (e.g., [DISA STIGs](https://www.cyber.mil/stigs/)).
+- Allow selecting which boot loader to install using the web user interface.
+- Make it possible to set a password for GRUB 2 using a profile.
+- Add support for modifying the configuration, in JSON format, through the web user interface.
 
 ## Mid term plans
 
-- Introduce the concept of security profiles.
 - Support for NVMeOF.
 - Improve integration with other tools.
-- Profile-based (unattended) installation:
-  - Specify the boot loader to install.
-  - Allow to configure a password for the boot loader.
-  - More convenient encryption settings.
+- More convenient encryption settings in unattended installations.
 
 ## Long term plans
 
-- Showing individual licenses of packages.
-- Improve mechanism to ask existing encryption passwords (allow to reuse the password).
+- Show individual licenses of packages.
+- Improve the mechanism to ask for existing encryption passwords (allow to reuse the password).
 - Re-evaluate some aspects of storage handling:
   - Support for GPT IDs (fstab-less systems).
   - Reconsider version of RAID metadata.

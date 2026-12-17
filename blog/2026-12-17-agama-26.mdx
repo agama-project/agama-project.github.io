@@ -69,9 +69,9 @@ need to set the `inst.cors` boot option to the desired origin (e.g.,
 This opens a lot of possibilities, as you can talk to Agama's HTTP API from your own web
 applications.
 
-## Choosing the bootloader {#bootloader}
+## Choosing the boot loader {#bootloader}
 
-The bootloader type can now be selected in the configuration using the key `type` in the
+The boot loader type can now be selected in the configuration using the key `type` in the
 `bootloader` section, which accepts `grub2`, `systemd-boot` or `none`. Agama reports an issue if the
 choice is not supported, for example `systemd-boot` on a system without EFI. SLES 16.2 and SLES for
 SAP 16.2 now use `systemd-boot` in BLS mode by default.
