@@ -8830,6 +8830,68 @@
         },
         "type": "object"
       },
+      "network.Issue": {
+        "description": "An issue found while applying the network configuration.",
+        "properties": {
+          "class": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/network.IssueClass"
+              }
+            ],
+            "description": "Kind of issue, for clients to tell them apart."
+          },
+          "connection": {
+            "description": "ID of the connection the issue is about, if any.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Translated description of the issue.",
+            "type": "string"
+          },
+          "details": {
+            "description": "Technical details, e.g. the error reported by NetworkManager.",
+            "type": "string"
+          },
+          "device": {
+            "description": "Name of the device the issue is about, if any.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "class",
+          "description"
+        ],
+        "type": "object"
+      },
+      "network.IssueClass": {
+        "description": "Kind of issue, for clients to tell them apart.\n\nAvailable values:\n- `configRejected` - The configuration is not valid, so the network keeps its previous state.\n- `configNotApplied` - The configuration could not be written, so the network keeps its previous state.\n- `removeFailed` - A connection could not be removed.\n- `activationFailed` - A connection could not be activated.\n- `activationTimeout` - A connection did not come up in time.\n- `deactivationFailed` - A connection could not be deactivated.",
+        "enum": [
+          "configRejected",
+          "configNotApplied",
+          "removeFailed",
+          "activationFailed",
+          "activationTimeout",
+          "deactivationFailed"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "activationFailed": "A connection could not be activated.",
+          "activationTimeout": "A connection did not come up in time.",
+          "configNotApplied": "The configuration could not be written, so the network keeps its previous state.",
+          "configRejected": "The configuration is not valid, so the network keeps its previous state.",
+          "deactivationFailed": "A connection could not be deactivated.",
+          "removeFailed": "A connection could not be removed."
+        },
+        "x-enumDescriptions": {
+          "activationFailed": "A connection could not be activated.",
+          "activationTimeout": "A connection did not come up in time.",
+          "configNotApplied": "The configuration could not be written, so the network keeps its previous state.",
+          "configRejected": "The configuration is not valid, so the network keeps its previous state.",
+          "deactivationFailed": "A connection could not be deactivated.",
+          "removeFailed": "A connection could not be removed."
+        }
+      },
       "network.Proposal": {
         "description": "Network proposal settings for installation",
         "properties": {
@@ -8876,6 +8938,14 @@
           "devices": {
             "items": {
               "$ref": "#/components/schemas/Device"
+            },
+            "type": "array"
+          },
+          "issues": {
+            "default": [],
+            "description": "Issues found while applying the configuration, which do not block the installation\n(they are not registered in `issue::Service`)",
+            "items": {
+              "$ref": "#/components/schemas/network.Issue"
             },
             "type": "array"
           },
